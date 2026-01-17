@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        text-align: center;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: 2.5em;
+        margin-bottom: 15px;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    p {
+        color: #333;
+        font-size: 1.2em;
+        line-height: 1.6;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards;
+        animation-delay: 1.5s;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -50px;
+        color: #ff4d6d;
+        font-size: 24px;
+        animation: rise 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    @keyframes rise {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 0;
+        }
+        10% { opacity: 1; }
+        100% {
+            transform: translateY(-110vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>I’m Sorry, My Love 🤍</h1>
+    <p>
+        I never meant to hurt you.<br>
+        You mean more to me than my pride,<br>
+        my mistakes, or my words.<br><br>
+        Please forgive me.<br>
+        I choose you — always.
+    </p>
+</div>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
